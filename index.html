@@ -22,12 +22,22 @@
   figcaption { padding: 13px 16px 16px; }
   figcaption b { display: block; font-size: 1.08rem; }
   figcaption span { color: var(--dim); }
-  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
   .lists h2 { margin-top: 0; }
   .lists section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; }
   .lists ul { margin: 0; padding: 0; list-style: none; }
   .lists li { padding: 5px 0 5px 26px; position: relative; }
   .lists li::before { position: absolute; left: 0; font-weight: 700; content: "\2713"; color: var(--green); }
+  .lists .more { margin-top: 26px; }
+  .steps { margin: 0; padding: 6px 22px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; counter-reset: step; }
+  .steps li { display: grid; grid-template-columns: 30px 1fr auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(step); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .steps em { font-style: normal; font-size: .92rem; color: var(--dim); }
+  .steps .done em { color: var(--green); }
+  .steps .part em { color: #f0b64a; }
+  .steps .todo b { font-weight: 400; color: var(--dim); }
+  .steps span { grid-column: 2 / -1; color: var(--dim); font-size: .95rem; }
   .no li::before { content: "\2715"; color: var(--red); }
   .run p { max-width: 70ch; color: var(--dim); margin: 0 0 16px; }
   .run video { border: 1px solid var(--line); border-radius: 6px 6px 0 0; }
@@ -79,24 +89,37 @@
       <figcaption><b>Full iron armor (sped up, with help)</b><span>Mines 24 iron, smelts it, crafts all four pieces and puts them on. The ore was placed for him, and he was given wood, coal, cobblestone and pickaxes. He can't find this much iron by himself in a normal world yet.</span></figcaption></figure>
   </div>
 
-  <h2>The whole list</h2>
+  <h2>The way to beating the game</h2>
   <div class="lists">
+    <ol class="steps">
+      <li class="done"><b>Get wood and make stone tools</b><em>Done</em></li>
+      <li class="done"><b>Find food</b><em>Done</em><span>Hunts animals and makes bread from village hay.</span></li>
+      <li class="done"><b>Mine and smelt iron</b><em>Done</em></li>
+      <li class="done"><b>Craft buckets and a shield</b><em>Done</em></li>
+      <li class="done"><b>Fill a water bucket</b><em>Done</em></li>
+      <li class="done"><b>Find lava</b><em>Done</em><span>In a world he has practised. In a new one it takes him very long.</span></li>
+      <li class="done"><b>Build a Nether portal and go in</b><em>Done</em><span>From nothing, in about 2 of 5 tries.</span></li>
+      <li class="done"><b>Find a Nether fortress</b><em>Done</em><span>15 of 40 tries in his best world, where the portal comes out close to one.</span></li>
+      <li class="part"><b>Get blaze rods</b><em>Working on it</em><span>He has got 1 or 2 in a few runs. He needs 7, and usually dies first.</span></li>
+      <li class="todo"><b>Collect enough ender pearls</b><em>Not yet</em></li>
+      <li class="todo"><b>Craft eyes of ender and find the stronghold</b><em>Not yet</em></li>
+      <li class="todo"><b>Open the End portal</b><em>Not yet</em></li>
+      <li class="todo"><b>Beat the Ender Dragon</b><em>Not yet</em></li>
+    </ol>
     <section>
-      <h2>Can do</h2>
+      <h2>Also learned</h2>
       <ul>
-        <li>Get wood, stone and iron</li><li>Craft tools and a shield</li><li>Smelt iron</li><li>Fill a water bucket</li><li>Water bucket clutch</li><li>Hunt and eat</li><li>Fight monsters with crits</li><li>Explore and remember what he saw</li><li>Cast a Nether portal, with lava nearby</li><li>Get from nothing to the Nether in a world he has practised, in about 2 of 5 tries</li>
+        <li>Water bucket clutch</li><li>Fight monsters with crits and block with a shield</li><li>Explore, and remember what he saw in earlier runs</li><li>Learn which ores to leave alone, from runs that went wrong</li><li>Put out fire with his bucket</li>
       </ul>
-    </section>
-    <section class="no">
-      <h2>Can't do yet</h2>
-      <ul>
-        <li>Get iron armor in a normal world</li><li>Get to the Nether quickly in a world he has never seen</li><li>Survive the Nether for long enough to get 7 blaze rods</li><li>Collect enough ender pearls</li><li>Find the stronghold</li><li>Fight the Ender Dragon</li>
+      <h2 class="more">Still bad at</h2>
+      <ul class="no">
+        <li>Surviving the Nether for long</li><li>Getting iron armor in a normal world</li><li>Worlds he has never seen</li>
       </ul>
     </section>
   </div>
 </main>
 <footer>
-  In the game, <code>/speedrunner action</code> shows this list and makes him do things. The bot is on <a href="https://github.com/SubToFeralsloth11/speedrunner">GitHub</a>.
+  In the game, <code>/speedrunner action</code> shows what he can do and makes him do things. The bot is on <a href="https://github.com/SubToFeralsloth11/speedrunner">GitHub</a>.
 </footer>
 <script>
   // The run is in parts of four minutes, which play one after the other.
