@@ -29,6 +29,14 @@
   .lists li { padding: 5px 0 5px 26px; position: relative; }
   .lists li::before { position: absolute; left: 0; font-weight: 700; content: "\2713"; color: var(--green); }
   .no li::before { content: "\2715"; color: var(--red); }
+  .run p { max-width: 70ch; color: var(--dim); margin: 0 0 16px; }
+  .run video { border: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; }
+  .chapters button { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+  .chapters button:hover { border-color: var(--blue); }
+  .chapters button[aria-current="true"] { border-color: var(--blue); box-shadow: inset 0 -3px var(--blue); }
+  .chapters time { color: var(--dim); font-variant-numeric: tabular-nums; margin-right: 7px; }
+  #clock { flex-basis: 100%; color: var(--dim); font-variant-numeric: tabular-nums; }
   a { color: #6fc1f5; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   footer { color: var(--dim); padding-top: 34px; padding-bottom: 60px; }
@@ -37,9 +45,16 @@
 <body>
 <header>
   <h1>Speedrunner bot</h1>
-  <p>A Minecraft 26.2 bot that is learning to speedrun. He can't see through walls: he only knows what he has looked at himself. Everything here was filmed in the real game.</p>
+  <p>A Minecraft 26.2 bot that is learning to speedrun. He can't see through walls: he only knows what he has looked at himself, in this run or in earlier ones. Everything here was filmed in the real game.</p>
 </header>
 <main>
+  <section class="run">
+    <h2>A whole run, as far as he got</h2>
+    <p>20 minutes and 46 seconds at normal speed, with nothing cut and no help. He starts with nothing and gets all the way into the Nether, where a piglin brute kills him after 10 seconds. He has practised this world, so he remembers where ores, water and lava were in earlier runs. In a world he has never seen, he is much slower. The caves are lit up for the camera only.</p>
+    <video id="run" src="clips/run-0.mp4" poster="clips/run.jpg" playsinline controls preload="none"></video>
+    <div class="chapters" id="chapters"><span id="clock">0:00 of 20:46</span></div>
+  </section>
+
   <h2>What he can do</h2>
   <div class="clips">
     <figure class="clip wide"><video src="clips/clutch.mp4" poster="clips/clutch.jpg" muted loop playsinline controls preload="none"></video>
@@ -69,13 +84,13 @@
     <section>
       <h2>Can do</h2>
       <ul>
-        <li>Get wood, stone and iron</li><li>Craft tools and a shield</li><li>Smelt iron</li><li>Fill a water bucket</li><li>Water bucket clutch</li><li>Hunt and eat</li><li>Fight monsters with crits</li><li>Explore and remember what he saw</li><li>Cast a Nether portal, with lava nearby</li>
+        <li>Get wood, stone and iron</li><li>Craft tools and a shield</li><li>Smelt iron</li><li>Fill a water bucket</li><li>Water bucket clutch</li><li>Hunt and eat</li><li>Fight monsters with crits</li><li>Explore and remember what he saw</li><li>Cast a Nether portal, with lava nearby</li><li>Get from nothing to the Nether in a world he has practised, in about 2 of 5 tries</li>
       </ul>
     </section>
     <section class="no">
       <h2>Can't do yet</h2>
       <ul>
-        <li>Get iron armor in a normal world</li><li>Get to the Nether quickly in a normal world</li><li>Survive the Nether for long enough to get 7 blaze rods</li><li>Collect enough ender pearls</li><li>Find the stronghold</li><li>Fight the Ender Dragon</li>
+        <li>Get iron armor in a normal world</li><li>Get to the Nether quickly in a world he has never seen</li><li>Survive the Nether for long enough to get 7 blaze rods</li><li>Collect enough ender pearls</li><li>Find the stronghold</li><li>Fight the Ender Dragon</li>
       </ul>
     </section>
   </div>
@@ -84,6 +99,36 @@
   In the game, <code>/speedrunner action</code> shows this list and makes him do things. The bot is on <a href="https://github.com/SubToFeralsloth11/speedrunner">GitHub</a>.
 </footer>
 <script>
+  // The run is in parts of four minutes, which play one after the other.
+  {
+    const PART = 240, PARTS = 6, LENGTH = 1246, run = document.getElementById('run'), clock = document.getElementById('clock'), next = document.createElement('link');
+    const chapters = [[0, 'Wood and stone tools'], [91, 'Hunting cows'], [149, 'Hay from the village'], [245, 'Mining iron'], [576, 'Smelting'], [625, 'Buckets and a shield'],
+      [782, 'Water'], [800, 'Digging down to the lava'], [1124, 'Building the portal'], [1223, 'Into the Nether']];
+    const text = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+    let part = 0;
+    const show = (to, seconds) => {
+      if (to !== part) { part = to; run.removeAttribute('poster'); run.src = `clips/run-${part}.mp4`; }
+      run.currentTime = seconds;
+      run.play().catch(() => {});
+    };
+    const buttons = chapters.map(([start, name]) => {
+      const button = document.createElement('button'), time = document.createElement('time');
+      button.type = 'button';
+      time.textContent = text(start);
+      button.append(time, name);
+      button.onclick = () => show(Math.floor(start / PART), start % PART);
+      clock.before(button);
+      return button;
+    });
+    next.rel = 'prefetch';
+    run.addEventListener('ended', () => { if (part + 1 < PARTS) show(part + 1, 0); });
+    run.addEventListener('timeupdate', () => {
+      const now = part * PART + run.currentTime, current = chapters.findLastIndex(([start]) => start <= now + 0.5);
+      clock.textContent = `${text(now)} of ${text(LENGTH)}`;
+      buttons.forEach((button, i) => button.setAttribute('aria-current', i === current));
+      if (part + 1 < PARTS && run.currentTime > PART - 40) { next.href = `clips/run-${part + 1}.mp4`; document.head.append(next); }
+    });
+  }
   // Clips play by themselves while they are on screen, unless someone prefers less movement.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const watcher = new IntersectionObserver(entries => {
@@ -91,7 +136,7 @@
         if (isIntersecting) target.play().catch(() => {}); else target.pause();
       }
     }, { threshold: 0.5 });
-    for (const video of document.querySelectorAll('video')) watcher.observe(video);
+    for (const video of document.querySelectorAll('.clip video')) watcher.observe(video);
   }
 </script>
 </body>
