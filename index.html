@@ -38,6 +38,19 @@
   .steps .part em { color: #f0b64a; }
   .steps .todo b { font-weight: 400; color: var(--dim); }
   .steps span { grid-column: 2 / -1; color: var(--dim); font-size: .95rem; }
+  .hint { color: var(--dim); margin: -6px 0 16px; }
+  .fresh p { max-width: 70ch; color: var(--dim); margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tbody th { font-weight: 600; white-space: normal; }
+  thead th { color: var(--dim); font-weight: 400; font-size: .92rem; }
+  td:nth-child(2) { width: 40%; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  meter { width: 100%; height: 12px; display: block; }
+  meter::-webkit-meter-bar { background: var(--line); border: 0; border-radius: 3px; }
+  meter::-webkit-meter-optimum-value { background: var(--green); }
+  meter::-moz-meter-bar { background: var(--green); }
+  @media (max-width: 600px) { td:nth-child(2) { display: none; } th, td { padding: 10px 12px; } }
   .no li::before { content: "\2715"; color: var(--red); }
   .run p { max-width: 70ch; color: var(--dim); margin: 0 0 16px; }
   .run video { border: 1px solid var(--line); border-radius: 6px 6px 0 0; }
@@ -82,7 +95,7 @@
     <figure class="clip"><video src="clips/tools.mp4" poster="clips/tools.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>Making tools</b><span>Puts down a crafting table and makes a stone pickaxe, from logs and cobblestone he was given.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/portal.mp4" poster="clips/portal.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Casting a Nether portal (sped up, with help)</b><span>Digs the shape of a portal into the rock, then pours lava next to water so that it turns into obsidian, lights it and goes in. The cave with lava was made for him, and he was given the tools. Finding lava by himself still takes him very long.</span></figcaption></figure>
+      <figcaption><b>Building a Nether portal</b><span>In a normal world he has practised, with everything he found and made himself, at normal speed. He digs out the shape, pours lava next to water so that it turns into obsidian, lights it and goes in.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/explore.mp4" poster="clips/explore.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>Through his eyes</b><span>What he sees while he runs somewhere he has never been.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/armor.mp4" poster="clips/armor.jpg" muted loop playsinline controls preload="none"></video>
@@ -90,6 +103,7 @@
   </div>
 
   <h2>The way to beating the game</h2>
+  <p class="hint">In a world he has practised. How he does in <a href="#new-world">a world he has never seen</a> is further down.</p>
   <div class="lists">
     <ol class="steps">
       <li class="done"><b>Get wood and make stone tools</b><em>Done</em></li>
@@ -98,7 +112,7 @@
       <li class="done"><b>Craft buckets and a shield</b><em>Done</em></li>
       <li class="done"><b>Fill a water bucket</b><em>Done</em></li>
       <li class="done"><b>Find lava</b><em>Done</em><span>In a world he has practised. In a new one it takes him very long.</span></li>
-      <li class="done"><b>Build a Nether portal and go in</b><em>Done</em><span>From nothing, in about 2 of 5 tries.</span></li>
+      <li class="done"><b>Build a Nether portal and go in</b><em>Done</em><span>From nothing, in about 2 of 5 tries in a world he has practised.</span></li>
       <li class="done"><b>Find a Nether fortress</b><em>Done</em><span>15 of 40 tries in his best world, where the portal comes out close to one.</span></li>
       <li class="part"><b>Get blaze rods</b><em>Working on it</em><span>He has got 1 or 2 in a few runs. He needs 7, and usually dies first.</span></li>
       <li class="todo"><b>Collect enough ender pearls</b><em>Not yet</em></li>
@@ -117,6 +131,26 @@
       </ul>
     </section>
   </div>
+
+  <section class="fresh" id="new-world">
+    <h2>In a world he has never seen</h2>
+    <p>He played 40 random worlds for the first time, up to 40 minutes each. This is how many times he got each thing by himself, and how fast at best. Most runs end with a zombie, a skeleton or drowning.</p>
+    <table>
+      <thead><tr><th scope="col">What</th><td></td><th scope="col">Worlds</th><th scope="col">Fastest</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stone tools</th><td><meter min="0" max="40" value="37">37 of 40</meter></td><td>37 of 40</td><td>0:37</td></tr>
+        <tr><th scope="row">Meat or other food</th><td><meter min="0" max="40" value="25">25 of 40</meter></td><td>25 of 40</td><td>1:13</td></tr>
+        <tr><th scope="row">Iron ore</th><td><meter min="0" max="40" value="31">31 of 40</meter></td><td>31 of 40</td><td>3:45</td></tr>
+        <tr><th scope="row">Iron pickaxe</th><td><meter min="0" max="40" value="19">19 of 40</meter></td><td>19 of 40</td><td>8:32</td></tr>
+        <tr><th scope="row">Two buckets and a shield</th><td><meter min="0" max="40" value="19">19 of 40</meter></td><td>19 of 40</td><td>8:39</td></tr>
+        <tr><th scope="row">Water bucket filled, ready for the Nether</th><td><meter min="0" max="40" value="12">12 of 40</meter></td><td>12 of 40</td><td>10:57</td></tr>
+        <tr><th scope="row">Lava found</th><td><meter min="0" max="40" value="3">3 of 40</meter></td><td>3 of 40</td><td>24:24</td></tr>
+        <tr><th scope="row">Nether portal built, and through it</th><td><meter min="0" max="40" value="2">2 of 40</meter></td><td>2 of 40</td><td>26:07</td></tr>
+        <tr><th scope="row">Nether fortress</th><td><meter min="0" max="40" value="0">0 of 40</meter></td><td>0 of 40</td><td>–</td></tr>
+        <tr><th scope="row">Blaze rods</th><td><meter min="0" max="40" value="0">0 of 40</meter></td><td>0 of 40</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </section>
 </main>
 <footer>
   In the game, <code>/speedrunner action</code> shows what he can do and makes him do things. The bot is on <a href="https://github.com/SubToFeralsloth11/speedrunner">GitHub</a>.
