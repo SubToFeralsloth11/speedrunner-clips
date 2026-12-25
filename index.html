@@ -29,10 +29,10 @@
   .lists li { padding: 5px 0 5px 26px; position: relative; }
   .lists li::before { position: absolute; left: 0; font-weight: 700; content: "\2713"; color: var(--green); }
   .lists .more { margin-top: 26px; }
-  .steps { margin: 0; padding: 6px 22px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; counter-reset: step; }
-  .steps li { display: grid; grid-template-columns: 30px 1fr auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
-  .steps li:last-child { border-bottom: 0; }
-  .steps li::before { content: counter(step); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .lists .steps { margin: 0; padding: 6px 22px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; counter-reset: step; }
+  .lists .steps li { display: grid; grid-template-columns: 30px 1fr auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
+  .lists .steps li:last-child { border-bottom: 0; }
+  .lists .steps li::before { position: static; content: counter(step); font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
   .steps em { font-style: normal; font-size: .92rem; color: var(--dim); }
   .steps .done em { color: var(--green); }
   .steps .part em { color: #f0b64a; }
