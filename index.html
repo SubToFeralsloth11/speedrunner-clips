@@ -73,17 +73,19 @@
 <main>
   <section class="run">
     <h2>A whole run, as far as he got</h2>
-    <p>20 minutes and 46 seconds at normal speed, with nothing cut and no help. He starts with nothing and gets all the way into the Nether, where a piglin brute kills him after 10 seconds. He has practised this world, so he remembers where ores, water and lava were in earlier runs. In a world he has never seen, he is much slower. The caves are lit up for the camera only.</p>
+    <p>23 minutes at normal speed, with nothing cut and no help. He loots a blacksmith, mines and smelts iron, builds a Nether portal and comes out in a fortress, where blazes kill him. He went in with only 4 and a half hearts and nothing to eat, which is what he is learning to avoid now. He has practised this world, so he remembers where things were in earlier runs. In a world he has never seen, he is much slower. The caves are lit up for the camera only.</p>
     <video id="run" src="clips/run-0.mp4" poster="clips/run.jpg" playsinline controls preload="none"></video>
-    <div class="chapters" id="chapters"><span id="clock">0:00 of 20:46</span></div>
+    <div class="chapters" id="chapters"><span id="clock">0:00 of 23:02</span></div>
   </section>
 
   <h2>What he can do</h2>
   <div class="clips">
+    <figure class="clip wide"><video src="clips/fortress.mp4" poster="clips/fortress.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>New: in a Nether fortress</b><span>His portal comes out inside one. He looks for blazes, finds them, and dies: he came in hurt and hungry. The end of the run above.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/blacksmith.mp4" poster="clips/blacksmith.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>New: looting the blacksmith</b><span>He remembers this village from earlier runs, digs through the wall and empties the chest. Watch the bread, apples and iron pickaxe appear in his inventory. From a real run at normal speed, 4 minutes in.</span></figcaption></figure>
+      <figcaption><b>Looting the blacksmith</b><span>He remembers this village from earlier runs, digs through the wall and empties the chest. Watch the bread, apples and iron pickaxe appear in his inventory. From a real run at normal speed, 4 minutes in.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/start.mp4" poster="clips/start.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>The first minute of a run</b><span>From nothing to a stone pickaxe, at normal speed. You can see his hearts, hunger, hotbar and inventory. A whole run filmed like this is on its way.</span></figcaption></figure>
+      <figcaption><b>The first minute of a run</b><span>From nothing to a stone pickaxe, at normal speed. You can see his hearts, hunger, hotbar and inventory.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/clutch.mp4" poster="clips/clutch.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>Water bucket clutch</b><span>Builds a pillar 12 blocks high, jumps off, and lands in his own water without a scratch. He started with the bucket and the blocks.</span></figcaption></figure>
     <figure class="clip"><video src="clips/sky-clutch.mp4" poster="clips/sky-clutch.jpg" muted loop playsinline controls preload="none"></video>
@@ -116,9 +118,9 @@
       <li class="done"><b>Craft buckets and a shield</b><em>Done</em></li>
       <li class="done"><b>Fill a water bucket</b><em>Done</em></li>
       <li class="done"><b>Find lava</b><em>Done</em><span>In a world he has practised. In a new one it takes him very long.</span></li>
-      <li class="done"><b>Build a Nether portal and go in</b><em>Done</em><span>From nothing, in about 2 of 5 tries in a world he has practised.</span></li>
-      <li class="done"><b>Find a Nether fortress</b><em>Done</em><span>15 of 40 tries in his best world, where the portal comes out close to one.</span></li>
-      <li class="part"><b>Get blaze rods</b><em>Working on it</em><span>He has got 1 or 2 in a few runs. He needs 7, and usually dies first.</span></li>
+      <li class="done"><b>Build a Nether portal and go in</b><em>Done</em><span>From nothing, in 26 of 40 tries in the world he has practised most.</span></li>
+      <li class="done"><b>Find a Nether fortress</b><em>Done</em><span>22 of 40 tries in that world, where the portal comes out close to one.</span></li>
+      <li class="part"><b>Get blaze rods</b><em>Working on it</em><span>10 of 40 runs get at least one, and the best got 5. He needs 7.</span></li>
       <li class="todo"><b>Collect enough ender pearls</b><em>Not yet</em></li>
       <li class="todo"><b>Craft eyes of ender and find the stronghold</b><em>Not yet</em></li>
       <li class="todo"><b>Open the End portal</b><em>Not yet</em></li>
@@ -127,11 +129,11 @@
     <section>
       <h2>Also learned</h2>
       <ul>
-        <li>Water bucket clutch</li><li>Fight monsters with crits and block with a shield</li><li>Explore, and remember what he saw in earlier runs</li><li>Learn which ores to leave alone, from runs that went wrong</li><li>Put out fire with his bucket</li>
+        <li>Water bucket clutch</li><li>Fight monsters with crits and block with a shield</li><li>Explore, and remember what he saw in earlier runs</li><li>Learn which ores to leave alone, from runs that went wrong</li><li>Put out fire with his bucket</li><li>Make an iron chestplate and leggings, in a world he has practised</li><li>Loot a blacksmith</li>
       </ul>
       <h2 class="more">Still bad at</h2>
       <ul class="no">
-        <li>Surviving the Nether for long</li><li>Getting iron armor in a normal world</li><li>Worlds he has never seen</li>
+        <li>Surviving the Nether for long</li><li>Worlds he has never seen</li>
       </ul>
     </section>
   </div>
@@ -162,9 +164,9 @@
 <script>
   // The run is in parts of four minutes, which play one after the other.
   {
-    const PART = 240, PARTS = 6, LENGTH = 1246, run = document.getElementById('run'), clock = document.getElementById('clock'), next = document.createElement('link');
-    const chapters = [[0, 'Wood and stone tools'], [91, 'Hunting cows'], [149, 'Hay from the village'], [245, 'Mining iron'], [576, 'Smelting'], [625, 'Buckets and a shield'],
-      [782, 'Water'], [800, 'Digging down to the lava'], [1124, 'Building the portal'], [1223, 'Into the Nether']];
+    const PART = 240, PARTS = 6, LENGTH = 1382, run = document.getElementById('run'), clock = document.getElementById('clock'), next = document.createElement('link');
+    const chapters = [[0, 'Wood and stone tools'], [300, 'The blacksmith'], [438, 'Mining iron'], [579, 'Smelting'], [715, 'Buckets and a shield'],
+      [942, 'Getting water'], [1124, 'Building the portal'], [1262, 'In the Nether fortress'], [1355, 'Fighting blazes']];
     const text = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
     let part = 0;
     const show = (to, seconds) => {
