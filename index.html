@@ -14,6 +14,14 @@
   h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
   h1::after { content: ""; display: block; width: 116px; height: 8px; margin-top: 18px; background: linear-gradient(90deg, var(--blue) 50%, var(--red) 50%); }
   header p { max-width: 62ch; margin: 0; color: var(--dim); }
+  .tabs { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; gap: 4px; padding: 0 max(20px, calc((100vw - 1160px) / 2 + 20px)); overflow-x: auto; }
+  .tabs a { color: var(--dim); text-decoration: none; padding: 13px 14px; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current] { color: var(--text); border-color: var(--blue); }
+  h3 { font-size: 1.15rem; margin: 36px 0 14px; }
+  figcaption em { display: block; font-style: normal; font-size: .92rem; color: #f0b64a; }
+  figcaption em.worked { color: var(--green); }
+  figcaption em.failed { color: var(--red); }
   h2 { font-size: 1.5rem; margin: 52px 0 16px; }
   .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; }
   .clip { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -70,7 +78,9 @@
   <h1>Speedrunner bot</h1>
   <p>A Minecraft 26.2 bot that is learning to speedrun. He can't see through walls: he only knows what he has looked at himself, in this run or in earlier ones. Everything here was filmed in the real game.</p>
 </header>
+<nav class="tabs" aria-label="Pages"><a href="#home">Home</a><a href="#learning">What he is learning</a><a href="#tests">Test footage</a></nav>
 <main>
+<div class="tab" id="home">
   <section class="run">
     <h2>A whole run, as far as he got</h2>
     <p>23 minutes at normal speed, with nothing cut and no help. He loots a blacksmith, mines and smelts iron, builds a Nether portal and comes out in a fortress, where blazes kill him. He went in with only 4 and a half hearts and nothing to eat, which is what he is learning to avoid now. He has practised this world, so he remembers where things were in earlier runs. In a world he has never seen, he is much slower. The caves are lit up for the camera only.</p>
@@ -101,8 +111,6 @@
 
   <h2>What he can do</h2>
   <div class="clips">
-    <figure class="clip wide"><video src="clips/godbridge.mp4" poster="clips/godbridge.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>New: god bridging</b><span>16 blocks in 4 seconds, walking backwards without sneaking. In practice he crossed 40 of 40 times without falling.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/crystals.mp4" poster="clips/crystals.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>Breaking the End crystals with snowballs</b><span>He lobs snowballs onto the towers and breaks 5 crystals in a minute, with the dragon circling above. This is practice: he was put in the End with his gear already given.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/endportal.mp4" poster="clips/endportal.jpg" muted loop playsinline controls preload="none"></video>
@@ -117,22 +125,6 @@
       <figcaption><b>Looting the blacksmith</b><span>He remembers this village from earlier runs, digs through the wall and empties the chest. Watch the bread, apples and iron pickaxe appear in his inventory. From a real run at normal speed, 4 minutes in.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/start.mp4" poster="clips/start.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>The first minute of a run</b><span>From nothing to a stone pickaxe, at normal speed. You can see his hearts, hunger, hotbar and inventory.</span></figcaption></figure>
-    <figure class="clip wide"><video src="clips/clutch.mp4" poster="clips/clutch.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Water bucket clutch</b><span>Builds a pillar 12 blocks high, jumps off, and lands in his own water without a scratch. He started with the bucket and the blocks.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/sky-clutch.mp4" poster="clips/sky-clutch.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Clutch from the sky</b><span>Dropped from 24 blocks up, with cheats on.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/fight.mp4" poster="clips/fight.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Fights with crits</b><span>Jumps and hits on the way down, then keeps his distance. Two husks were placed for him, and he was given a stone axe.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/course.mp4" poster="clips/course.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Obstacle course</b><span>Steps, a jump over lava, a zigzag and a pool. He finds the way as he goes.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/hunt.mp4" poster="clips/hunt.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Hunting</b><span>Goes after an animal he has seen and picks up the meat. A cow was placed near him.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/wood.mp4" poster="clips/wood.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Gathering wood</b><span>Chops down a tree by hand for 4 logs.</span></figcaption></figure>
-    <figure class="clip"><video src="clips/tools.mp4" poster="clips/tools.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Making tools</b><span>Puts down a crafting table and makes a stone pickaxe, from logs and cobblestone he was given.</span></figcaption></figure>
-    <figure class="clip wide"><video src="clips/portal.mp4" poster="clips/portal.jpg" muted loop playsinline controls preload="none"></video>
-      <figcaption><b>Building a Nether portal</b><span>In a normal world he has practised, with everything he found and made himself, at normal speed. He digs out the shape, pours lava next to water so that it turns into obsidian, lights it and goes in.</span></figcaption></figure>
     <figure class="clip wide"><video src="clips/explore.mp4" poster="clips/explore.jpg" muted loop playsinline controls preload="none"></video>
       <figcaption><b>Through his eyes</b><span>What he sees while he runs somewhere he has never been.</span></figcaption></figure>
   </div>
@@ -198,11 +190,99 @@
       </tbody>
     </table>
   </section>
+</div>
+<div class="tab" id="learning" hidden>
+  <h2>What he is learning</h2>
+  <p class="hint">Everything new he tries, newest first, also when it goes wrong.</p>
+  <div class="clips">
+    <!-- newest first -->
+    <figure class="clip"><video src="clips/test-creeper.mp4" poster="clips/test-creeper.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Running into creepers to knock them away</b><em class="failed">It failed, 26 December</em><span>In this scene it goes fine, and in practice fights with one creeper he lost less health. In 40 real runs creepers then killed him 9 times instead of 2, so it was taken out again.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/use-pearl.mp4" poster="clips/use-pearl.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Throwing a pearl to survive a fall</b><em class="worked">It worked, 26 December</em><span>The first version threw it too late and he died once. Now he throws it right away: 40 of 40.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/use-leap.mp4" poster="clips/use-leap.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Jumping three blocks far</b><em class="worked">It worked, 26 December</em><span>At first he jumped at an angle and fell in 14 of 40 tries. He learned to step back and line up first: 40 of 40.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/use-drop.mp4" poster="clips/use-drop.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Jumping off a cliff on purpose</b><em class="worked">It worked, 26 December</em><span>He could not see the ground below the edge, so he never dared to. Now he leans over and looks first.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-boat-79.mp4" poster="clips/test-boat-79.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Landing in a boat from 79 blocks up</b><em class="failed">It failed, 26 December</em><span>From 25 blocks it works every time. From this high he falls too fast to get in, and dies.</span></figcaption></figure>
+  </div>
+</div>
+<div class="tab" id="tests" hidden>
+  <h2>Test footage</h2>
+  <p class="hint">Raw and extra footage from testing: older whole runs, full takes, and practice. A lot of it is digging in the dark.</p>
+  <h3>Long ones</h3>
+  <div class="clips">
+    <figure class="clip"><video src="clips/test-run-birch.mp4" poster="clips/test-run-birch.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>A whole run, 26 minutes</b><span>Village, iron, three furnaces, armor, a portal, and blazes at the end. Nothing cut.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-run-savanna.mp4" poster="clips/test-run-savanna.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>An early run in another world, 20 minutes</b><span>From before he had armor and before the inventory was filmed. He comes out of his portal next to angry piglins.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-dragon.mp4" poster="clips/test-dragon.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>Dragon practice, 12 minutes</b><span>He was put in the End with his gear. He breaks crystals and dodges the breath, but does not win this one.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-stronghold.mp4" poster="clips/test-stronghold.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>To the End portal, 4 minutes</b><span>The full take: from the beach above the stronghold down into the portal room. He was given the rods and pearls.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-blazes.mp4" poster="clips/test-blazes.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>Healing in a hole next to blazes, 2 minutes</b><span>Very dark, because he walls himself in to eat and you see what he sees.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-start.mp4" poster="clips/test-start.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>The first 75 seconds of a run</b><span>An unused take of wood, stone tools and food.</span></figcaption></figure>
+  </div>
+  <h3>Full takes of the staged scenes</h3>
+  <div class="clips">
+    <figure class="clip"><video src="clips/test-portal-full.mp4" poster="clips/test-portal-full.jpg" data-long muted playsinline controls preload="none"></video>
+      <figcaption><b>Casting a portal</b><span>Including what happens after he comes out in the Nether.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-lava-full.mp4" poster="clips/test-lava-full.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Crossing the lava lake</b><span>Including the tree he wanted.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-leap-full.mp4" poster="clips/test-leap-full.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Leaping over lava</b><span>Until he reaches the tree.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-drop-full.mp4" poster="clips/test-drop-full.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Off the cliff</b><span>And on to the next tree.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-leaves-full.mp4" poster="clips/test-leaves-full.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>Under the leaves</b><span>He runs right past the tree at the end.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/test-bridge-full.mp4" poster="clips/test-bridge-full.jpg" loop muted playsinline controls preload="none"></video>
+      <figcaption><b>God bridge</b><span>He wanders off the end and builds a tower.</span></figcaption></figure>
+  </div>
+  <h3>Practice</h3>
+  <div class="clips">
+    <figure class="clip"><video src="clips/godbridge.mp4" poster="clips/godbridge.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>God bridging</b><span>16 blocks in 4 seconds, walking backwards without sneaking. In practice he crossed 40 of 40 times without falling.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/clutch.mp4" poster="clips/clutch.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Water bucket clutch</b><span>Builds a pillar 12 blocks high, jumps off, and lands in his own water without a scratch. He started with the bucket and the blocks.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/sky-clutch.mp4" poster="clips/sky-clutch.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Clutch from the sky</b><span>Dropped from 24 blocks up, with cheats on.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/fight.mp4" poster="clips/fight.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Fights with crits</b><span>Jumps and hits on the way down, then keeps his distance. Two husks were placed for him, and he was given a stone axe.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/course.mp4" poster="clips/course.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Obstacle course</b><span>Steps, a jump over lava, a zigzag and a pool. He finds the way as he goes.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/hunt.mp4" poster="clips/hunt.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Hunting</b><span>Goes after an animal he has seen and picks up the meat. A cow was placed near him.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/wood.mp4" poster="clips/wood.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Gathering wood</b><span>Chops down a tree by hand for 4 logs.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/tools.mp4" poster="clips/tools.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Making tools</b><span>Puts down a crafting table and makes a stone pickaxe, from logs and cobblestone he was given.</span></figcaption></figure>
+    <figure class="clip"><video src="clips/portal.mp4" poster="clips/portal.jpg" muted loop playsinline controls preload="none"></video>
+      <figcaption><b>Building a Nether portal</b><span>In a normal world he has practised, with everything he found and made himself, at normal speed. He digs out the shape, pours lava next to water so that it turns into obsidian, lights it and goes in.</span></figcaption></figure>
+  </div>
+</div>
 </main>
 <footer>
   In the game, <code>/speedrunner action</code> shows what he can do and makes him do things. The bot is on <a href="https://github.com/SubToFeralsloth11/speedrunner">GitHub</a>.
 </footer>
 <script>
+  // One tab at a time. Links to something inside a tab open that tab.
+  {
+    const tabs = [...document.querySelectorAll('.tab')], links = [...document.querySelectorAll('.tabs a')];
+    const open = () => {
+      const target = document.getElementById(location.hash.slice(1)), tab = target?.closest('.tab') ?? tabs[0];
+      for (const other of tabs) {
+        other.hidden = other !== tab;
+        if (other.hidden) other.querySelectorAll('video').forEach(video => video.pause());
+      }
+      for (const link of links) link.hash === '#' + tab.id ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current');
+      if (target && target !== tab) target.scrollIntoView();
+    };
+    addEventListener('hashchange', open);
+    open();
+  }
   // The run is in parts of four minutes, which play one after the other.
   {
     const PART = 240, PARTS = 6, LENGTH = 1382, run = document.getElementById('run'), clock = document.getElementById('clock'), next = document.createElement('link');
@@ -240,7 +320,7 @@
         if (isIntersecting) target.play().catch(() => {}); else target.pause();
       }
     }, { threshold: 0.5 });
-    for (const video of document.querySelectorAll('.clip video')) watcher.observe(video);
+    for (const video of document.querySelectorAll('.clip video:not([data-long])')) watcher.observe(video);
   }
 </script>
 </body>
